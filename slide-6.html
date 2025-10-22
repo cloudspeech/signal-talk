@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="sig-nal talk about the power 1 web component for reactive HTML"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>sig-nal talk</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./view-transition.css" />
+    <link
+      rel="preload"
+      href="./counterdemo.css"
+      as="style"
+      fetchpriority="high"
+    />
+    <link
+      rel="modulepreload"
+      href="./dist/index.js"
+      as="script"
+      fetchpriority="high"
+    />
+
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "href_matches": "./*"
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Reactive HTML!</h1>
+
+    <script type="module" src="./dist/index.js" fetchpriority="high"></script>
+    <div>
+      <template shadowrootmode="open">
+        <link rel="stylesheet" href="./counterdemo.css" />
+        <h3>Interactive island</h3>
+        <p>The server supplied the initial value <b>3.</b></p>
+        <div>
+          <button id="dec" @click="counter">-</button>
+          <span id="value" .textContent="counter">3</span>
+          <button id="inc" @click="counter">+</button>
+          <!-- prettier-ignore -->
+          <sig-nal
+            new="counter"
+            type="number"
+            default=".textContent#value"
+            hydrate hidden
+            >
+            { value: { ".textContent": rerender },
+                dec: { "@click": ({signal}) => signal.value-- },
+                inc: { "@click": ({signal}) => signal.value++ }
+            }
+          </sig-nal>
+        </div>
+      </template>
+    </div>
+
+    <a class="navigate" href="./slide-7.html">➪</a>
+    <a class="navigate back" href="./slide-5.html">➪</a>
+  </body>
+</html>

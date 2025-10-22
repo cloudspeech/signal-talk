@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="sig-nal talk about the power 1 web component for reactive HTML"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>sig-nal talk</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./view-transition.css" />
+    <link
+      rel="preload"
+      href="./counterdemo.css"
+      as="style"
+      fetchpriority="high"
+    />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "href_matches": "./*"
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <h1><s>Reactive</s></h1>
+
+    <div>
+      <template shadowrootmode="open">
+        <link rel="stylesheet" href="./counterdemo.css" />
+        <h3>Interactive island</h3>
+        <p>The server supplied the initial value <b>3.</b></p>
+        <div>
+          <button id="dec">-</button>
+          <span id="value">3</span>
+          <button id="inc">+</button>
+        </div>
+      </template>
+    </div>
+
+    <a class="navigate" href="./slide-5.html">➪</a>
+    <a class="navigate back" href="./slide-3.html">➪</a>
+  </body>
+</html>

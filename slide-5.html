@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="sig-nal talk about the power 1 web component for reactive HTML"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>sig-nal talk</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./view-transition.css" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "href_matches": "./*"
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <h1>&lt;sig-nal&gt;</h1>
+
+    <pre
+      style="
+        font-family: monospace;
+        color: rgb(0, 0, 0);
+        background-color: rgb(255, 255, 255);
+        font-weight: 400;
+        font-size: 2vw;
+      "
+    >        <span style="color: rgb(0, 0, 255); font-weight:
+      400;">&lt;<span  style="color: rgb(0, 0, 255); font-weight:
+      400;">button</span> <span style="color: rgb(255, 0, 0); font-weight:
+      400;">id</span>=<span style="color: green; font-weight:
+      400;">"dec"</span><b> @</b><span style="color: rgb(255, 0, 0);
+      font-weight: 400;"><b>click</b></span><b>=</b><span style="color: rgb(163,
+      21, 21); font-weight:
+      400;"><b>"counter"</b></span>&gt;</span>-<span style="color: rgb(0, 0,
+      255); font-weight: 400;">&lt;/<span style="color: rgb(0, 0, 255);
+                                                 font-weight: 400;">button</span>&gt;</span>
+      
+        <span style="color: rgb(0, 0, 255); font-weight:
+        400;">&lt;<span style="color: rgb(0, 0, 255); font-weight:
+        400;">span</span> <span style="color: rgb(255, 0, 0); font-weight:
+        400;">id</span>=<span style="color: #9C27B0; font-weight:
+        400;">"value"</span> <span style="color: rgb(255, 0, 0); font-weight:
+        400;"><b>.textContent</b></span><b>=</b><span style="color: rgb(163, 21,
+        21); font-weight:
+        400;"><b>"counter"</b></span>&gt;</span>3<span style="color: rgb(0, 0,
+        255); font-weight: 400;">&lt;/<span style="color: rgb(0, 0, 255);
+                                                   font-weight: 400;">span</span>&gt;</span>
+        
+        <span style="color: rgb(0, 0, 255); font-weight:
+        400;">&lt;<span style="color: rgb(0, 0, 255); font-weight:
+        400;">button</span> <span style="color: rgb(255, 0, 0); font-weight:
+        400;">id</span>=<span style="color: darkorange; font-weight:
+        400;">"inc"</span><b> @</b><span style="color: rgb(255, 0, 0);
+        font-weight: 400;"><b>click</b></span><b>=</b><span style="color:
+        rgb(163, 21, 21); font-weight:
+        400;"><b>"counter"</b></span>&gt;</span>+<span style="color: rgb(0, 0,
+        255); font-weight: 400;">&lt;/<span style="color: rgb(0, 0, 255);
+                                                   font-weight: 400;">button</span>&gt;</span>
+        
+        <span style="color: rgb(0, 0, 255); font-weight: 400;"><b>&lt;</b><span style="color: rgb(0, 0, 255); font-weight: 400;"><b>sig-nal</b></span> <span style="color: rgb(255, 0, 0); font-weight: 400;"><b>new</b></span><b>=</b><span style="color: rgb(163, 21, 21); font-weight: 400;"><b>"counter"</b></span> <span style="color: rgb(255, 0, 0); font-weight: 400;"><b>type</b></span><b>=</b><span style="color: rgb(163, 21, 21); font-weight: 400;"><b>"number"</b></span> <span style="color: rgb(255, 0, 0); font-weight: 400;"><b>default</b></span>=<span style="color: rgb(163, 21, 21); font-weight: 400;"><b>".textContent#value"</b></span> <span style="color: rgb(255, 0, 0); font-weight: 400;"><b>hydrate</b></span>&gt;</span><b>
+          { <span style="color: #9C27B0">value</span>: { ".textContent": rerender },
+	    <span style="color:green">dec</span>: { "@click": ({signal}) =&gt; signal.value-- },
+	    <span style="color:darkorange">inc</span>: { "@click": ({signal}) =&gt; signal.value++ }
+	  }
+        </b><span style="color: rgb(0, 0, 255); font-weight: 400;"><b>&lt;/</b><span style="color: rgb(0, 0, 255); font-weight: 400;"><b>sig-nal</b></span><b>&gt;</b></span>
+</pre>
+
+    <a class="navigate" href="./slide-6.html">➪</a>
+    <a class="navigate back" href="./slide-4.html">➪</a>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="sig-nal talk about the power 1 web component for reactive HTML"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>sig-nal talk</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./view-transition.css" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "href_matches": "./*"
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body style="background-image: url(signal.avif)">
+    <h1>Reactive HTML with<br />&lt;sig-nal&gt;</h1>
+
+    <h2>Markus Walther, ZurichJS, October 28, 2025</h2>
+    <a class="navigate" href="./slide-1.html">➪</a>
+  </body>
+</html>

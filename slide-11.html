@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="sig-nal talk about the power 1 web component for reactive HTML"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>sig-nal talk</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./view-transition.css" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "href_matches": "./*"
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="./dist/index.js" fetchpriority="high"></script>
+  </head>
+  <body style="margin-left: 1em">
+    <h1>It's Fast</h1>
+    <bluesky-streaming-messages>
+      <template shadowrootmode="open">
+        <style>
+          * {
+            font-family: sans-serif;
+          }
+          p {
+            color: var(--li-color);
+            background: #555;
+            padding: 0.5rem;
+            width: fit-content;
+          }
+          ul {
+            margin: 0;
+            padding: 0;
+          }
+          li {
+            width: 100%;
+            overflow-x: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            content-visibility: auto;
+          }
+        </style>
+        <h1 style="text-align: center">
+          <svg
+            style="
+              width: 1em;
+              height: 1em;
+              vertical-align: top;
+              margin-right: 0.3em;
+            "
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 600 530"
+          >
+            <path
+              fill="#1185fe"
+              d="M136 44c66 50 138 151 164 205 26-54 98-155 164-205 48-36 126-64 126 25 0 18-10 149-16 170-21 74-96 93-163 81 117 20 147 86 82 153-122 125-176-32-189-72-3-8-4-11-4-8 0-3-1 0-4 8-13 40-67 197-189 72-65-67-35-133 82-153-67 12-142-7-163-81-6-21-16-152-16-170 0-89 78-61 126-25z"
+            /></svg
+          >Bluesky real-time messages
+        </h1>
+        <p>showing the last 10 messages</p>
+        <div @init="messages" .firstElementChild="messages">
+          <ul>
+            <li id="messages0" .textContent>loading...</li>
+            <li id="messages1" .textContent>loading...</li>
+            <li id="messages2" .textContent>loading...</li>
+            <li id="messages3" .textContent>loading...</li>
+            <li id="messages4" .textContent>loading...</li>
+            <li id="messages5" .textContent>loading...</li>
+            <li id="messages6" .textContent>loading...</li>
+            <li id="messages7" .textContent>loading...</li>
+            <li id="messages8" .textContent>loading...</li>
+            <li id="messages9" .textContent>loading...</li>
+          </ul>
+          <!-- prettier-ignore -->
+          <sig-nal new="messages" hydrate>
+            {"": { "@init": ({signal}) => {
+	    signal.value = Array(10);
+	    let ws = new WebSocket('wss://jetstream2.us-west.bsky.network/subscribe?wantedCollections=app.bsky.feed.post');
+            ws.onmessage = event => { let {kind, commit} = JSON.parse(event.data);
+	    if (kind !== 'commit' || commit.operation !== 'create') return;
+	    let message = commit.record.text.replaceAll(/\n/g, ' ');
+	    let filter = location.search.slice(1);
+	    if (filter && !message.includes(filter))return;
+	    let last10 = signal.value; last10.push(message);
+            last10.shift();
+	    signal.value = last10; };
+	    },
+	    ".firstElementChild":
+            renderWith(index(['.textContent']),false) }
+	    }
+          </sig-nal>
+        </div>
+      </template>
+    </bluesky-streaming-messages>
+    <a class="navigate" href="./slide-12.html">➪</a>
+    <a class="navigate back" href="./slide-10.html">➪</a>
+  </body>
+</html>

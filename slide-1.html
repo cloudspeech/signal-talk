@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="sig-nal talk about the power 1 web component for reactive HTML"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>sig-nal talk</title>
+    <link rel="stylesheet" href="./page.css" />
+    <link rel="stylesheet" href="./view-transition.css" />
+    <script type="speculationrules">
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "href_matches": "./*"
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <img
+      src="markus.avif"
+      width="300"
+      style="float: right; margin: 7% 7% 0 0"
+    />
+    <h1>Markus Walther?</h1>
+
+    <ul style="margin-left: 5%; list-style-type: none">
+      <li>
+        <img src="founder.avif" height="50" style="background: #fff" />
+        front-line GmbH, Z&uuml;rich
+      </li>
+      <li>🚀 web performance, eCommerce, frontend expertise</li>
+      <li>
+        <img src="funfact.avif" height="100" style="vertical-align: sub" />
+        taught CS for 3 years in Horn of Africa
+      </li>
+    </ul>
+    <a class="navigate" href="./slide-2.html">➪</a>
+    <a class="navigate back" href="./slide-0.html">➪</a>
+  </body>
+</html>
