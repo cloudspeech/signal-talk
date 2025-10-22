@@ -90,7 +90,7 @@ a.navigate {
 
 .linkedin {
   display: block;
-  margin: 0 auto;
+  margin: 0.5em auto 0 auto;
   color: #fff;
   font-size: 2em;
   text-decoration: none;
@@ -98,5 +98,9 @@ a.navigate {
 
   svg {
     height: 2em;
+  }
+
+  span {
+    vertical-align: super;
   }
 }

@@ -5,7 +5,13 @@ a tiny web component called &lt;sig-nal&gt;**.
 
 It was first held at [Z&uuml;richJS](https://zurichjs.com/events/pro-zurichjs-meetup-9).
 
-## How to re-play the talk on your laptop
+Its format is as a set of HTML pages, 1 page per slide.
+
+## How to replay the talk online on Github
+
+Start [here](https://cloudspeech.github.io/signal-talk/).
+
+## How to replay the talk on your laptop
 
 1. Download [bun](https://bun.com/) for your platform of choice
 2. `$ bun start`
@@ -13,7 +19,7 @@ It was first held at [Z&uuml;richJS](https://zurichjs.com/events/pro-zurichjs-me
 
 ## Want to know more?
 
-1. View-Source the talk slides with demos!
+1. View-Page-Source the talk slides with demos!
 
 2. Study the separate [Github repo for &lt;sig-nal&gt;](https://github.com/cloudspeech/sig-nal).
 
